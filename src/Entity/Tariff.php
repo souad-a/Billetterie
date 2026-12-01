@@ -67,4 +67,12 @@ class Tariff
 
         return $this;
     }
+
+    /**
+     * Représentation textuelle : nom + prix en euros (listes EasyAdmin).
+     */
+    public function __toString(): string
+    {
+        return sprintf('%s (%s MAD)', $this->name, number_format($this->priceCents / 100, 2, ',', ' '));
+    }
 }

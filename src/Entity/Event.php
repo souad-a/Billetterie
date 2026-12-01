@@ -52,4 +52,12 @@ class Event
 
         return $this;
     }
+
+    /**
+     * Représentation textuelle (listes EasyAdmin, formulaires d'association).
+     */
+    public function __toString(): string
+    {
+        return $this->title;
+    }
 }

@@ -76,4 +76,16 @@ class Performance
 
         return $this;
     }
+
+    /**
+     * Représentation textuelle : spectacle + date (listes EasyAdmin).
+     */
+    public function __toString(): string
+    {
+        return sprintf(
+            '%s — %s',
+            $this->event?->getTitle() ?? 'Spectacle inconnu',
+            $this->startsAt->format('d/m/Y H:i'),
+        );
+    }
 }
