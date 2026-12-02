@@ -150,18 +150,9 @@ Une seule exception métier, `SeatAlreadySoldException` (14 lignes), étend
 `RuntimeException` : place déjà vendue, déjà réservée par autrui, ou conflit
 détecté par l'UNIQUE en base. Utilisée par `holdSeat()` et `purchase()`.
 
-### `tests/` — `tests/Service/TicketServiceTest.php` (232 lignes, 3 tests)
+### `tests/` — `tests/Service/TicketServiceTest.php` (232 lignes)
 
-Base **SQLite en mémoire** (`.env.test`), schéma régénéré dans `setUp()` par
-`SchemaTool::createSchema()` à partir des métadonnées — aucune dépendance aux
-fixtures, chaque test crée ses propres entités et peut tourner seul
-(`--filter`). Choix détaillé : [section Tests ci-dessous](#tests).
-
-| Test | Ce qu'il prouve |
-|---|---|
-| `testCannotSellSameSeatTwice` | 2e `purchase()` sur le même couple → `SeatAlreadySoldException` ; base : **1 seul** billet actif. |
-| `testExpiredHoldDoesNotBlockSale` | Hold `expires_at = now - 1min` (manipulé en base, sans `sleep()`) → vente OK **et** hold supprimé. |
-| `testCancelOrderChangesStatus` | Après `cancelOrder()` + `clear()` : commande et billets en `cancelled`, **count inchangé** (aucune suppression). |
+3 tests, détaillés dans la section Tests en annexe.
 
 ## 5. Règles métier implémentées (R1-R4)
 
@@ -273,6 +264,14 @@ propre, `.env.example` sans secret.
 `when@test` : sans cela, `SchemaTool` déclenche une déprecation Doctrine ORM
 qui fait échouer la suite (`failOnDeprecation="true"` dans
 `phpunit.dist.xml`).
+
+#### Ce que prouve chaque test
+
+| Test | Ce qu'il prouve |
+|---|---|
+| `testCannotSellSameSeatTwice` | 2e `purchase()` sur le même couple → `SeatAlreadySoldException` ; base : **1 seul** billet actif. |
+| `testExpiredHoldDoesNotBlockSale` | Hold `expires_at = now - 1min` (manipulé en base, sans `sleep()`) → vente OK **et** hold supprimé. |
+| `testCancelOrderChangesStatus` | Après `cancelOrder()` + `clear()` : commande et billets en `cancelled`, **count inchangé** (aucune suppression). |
 
 #### Exécution
 
