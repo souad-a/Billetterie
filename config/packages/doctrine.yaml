@@ -18,8 +18,13 @@ doctrine:
 when@test:
     doctrine:
         dbal:
-            # "TEST_TOKEN" is typically set by ParaTest
+            # "TEST_TOKEN" est positionné par ParaTest ; inutile ici car la base
+            # de test est un SQLite en mémoire (voir .env.test / docs/TECHNIQUE.md)
             dbname_suffix: '_test%env(default::TEST_TOKEN)%'
+        orm:
+            # SchemaTool des tests : évite la déprecation "schema editor API"
+            # (failOnDeprecation dans phpunit.dist.xml ferait échouer la suite)
+            use_schema_editor_api: true
 
 when@prod:
     doctrine:
