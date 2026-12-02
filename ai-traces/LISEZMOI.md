@@ -15,20 +15,24 @@ durant le challenge PFE « Billetterie d'une salle de spectacle ».
 Modèle : `opencode/mimo-v2.6-flash-free`. Aucun autre outil (pas de Docker,
 pas de service externe).
 
+
+
 ## Contenu de l'archive
 
 ```
 ai-traces/
 ├── LISEZMOI.md          # ce fichier
 └── prompts/
-    ├── 01-phase5-diagnostic.md   # prompt de diagnostic + GO phase 5 (tests)
-    ├── 02-phase6-docs.md         # prompt phase 6 (modèle, décisions, README)
-    └── 03-phase7-8-note.md       # prompt phases 7-8 (note, vérif, TECHNIQUE)
+    ├── 00-phase0-4.md # prompts des phases 0 à 4 (init, entités, fixtures, back-office, TicketService)
+    ├── 01-phase5-diagnostic.md # prompt de diagnostic + GO phase 5 (tests)
+    └── 02-phase6-docs.md # prompt phase 6 (modèle, décisions, README)
+    └── 03-phase7-8-note.md # prompt phases 7-8 (note conceptuelle, vérification, TECHNIQUE)
 ```
 
-Les prompts des **phases 0 à 4** (initialisation, entités, fixtures,
-back-office, TicketService) ont été produits hors de cette archive — à recopier
-manuellement dans `prompts/` si le jury les demande (voir ci-dessous).
+
+**Aucun secret** : aucun fichier de cette archive ne contient de clé d'API,
+de mot de passe, de `DATABASE_URL` réel ni de donnée personnelle. Les
+placeholders sont du type `<...>` (ex. `ADMIN_TOKEN=<token>`).
 
 ## 3 enseignements
 
@@ -61,8 +65,13 @@ passaient. La sortie complète a été lue, la déprecation identifiée
 production ni au test. Règle appliquée ensuite : un test qui échoue ne se
 corrige jamais en modifiant le test, mais en comprenant la cause.
 
-## Recopie manuelle des prompts des phases 0-4
+## Principe de pilotage appliqué
 
-Si nécessaire, créez `prompts/00-phase0-4.md` et collez-y les prompts initiaux
-(initialisation Symfony, génération des entités, fixtures, back-office,
-`TicketService`). Ceux des phases 5 à 7 sont conservés ci-dessus.
+Sur toutes les phases, la même règle a été suivie : **l'IA ne décide jamais
+seule**. Elle produit, elle propose, elle exécute — mais les 5 arbitrages
+conceptuels du projet (prix figé, configuration de salle, paiement non abouti,
+représentation annulée, tarif non dérivé de la catégorie) sont tranchés par
+l'auteur et consignés dans `docs/DECISIONS.md`. Les prompts des phases 5 à 8
+sont conservés dans `prompts/` ; ceux des phases 0 à 4 sont reconstitués dans
+`prompts/00-phase0-4.md` à partir de l'historique Git et des commits
+correspondants.

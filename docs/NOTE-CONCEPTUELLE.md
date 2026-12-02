@@ -5,10 +5,7 @@
 Une salle de spectacle a un besoin concret : revendre des places sans jamais en
 vendre deux à la même personne pour la même date. Le sujet concentre les
 problèmes classiques du commerce en ligne — unicité du stock, réservation
-temporaire, annulation, prix qui évolue — sur un périmètre suffisamment
-restreint pour être mené en ~10h et suffisamment réaliste pour se défendre
-devant un jury.
-
+temporaire, annulation, prix qui évolue.
 ## Découpage du besoin
 
 Le besoin est découpé en 4 règles métier testables, pas en couches
