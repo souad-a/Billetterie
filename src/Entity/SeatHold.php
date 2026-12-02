@@ -12,6 +12,9 @@ use Doctrine\ORM\Mapping as ORM;
  * expires_at fixe la fin de la réservation : un hold expiré ne bloque plus la place.
  * Contrainte UNIQUE (performance_id, seat_id) : une place ne peut être tenue
  * que par un seul client à la fois.
+ *
+ * order_id (nullable) : dérive documentée du modèle cible — permet d'identifier
+ * « le hold de la même commande » lors de l'achat, sans casser R2 pour les autres.
  */
 #[ORM\Entity]
 #[ORM\Table(name: 'seat_hold')]
@@ -33,6 +36,13 @@ class SeatHold
 
     #[ORM\Column(type: 'datetime_immutable')]
     private DateTimeImmutable $expiresAt;
+
+    /**
+     * Commande propriétaire de la réservation (null = hold anonyme).
+     */
+    #[ORM\ManyToOne(targetEntity: Order::class)]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    private ?Order $order = null;
 
     public function __construct()
     {
@@ -76,6 +86,18 @@ class SeatHold
     public function setExpiresAt(DateTimeImmutable $expiresAt): self
     {
         $this->expiresAt = $expiresAt;
+
+        return $this;
+    }
+
+    public function getOrder(): ?Order
+    {
+        return $this->order;
+    }
+
+    public function setOrder(?Order $order): self
+    {
+        $this->order = $order;
 
         return $this;
     }
